@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "09f3026c04d849d3146e",
   "position": {
     "x": 780,
@@ -96,7 +96,6 @@
         ]
       }
     },
-    "objects": {},
     "visualContainerObjects": {
       "title": [
         {

@@ -47,7 +47,7 @@ table Calendario
 
 		annotation SummarizationSetBy = User
 
-	column 'Año-Mes' = FORMAT([Date], "yyyy-MM")
+	column Año-Mes = FORMAT([Date], "yyyy-MM")
 		lineageTag: b7b5900c-33bd-495e-a956-33fb2abb3e3f
 		summarizeBy: none
 
