@@ -33,10 +33,23 @@ table Calendario
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Día de la semana texto' = SWITCH([Día de semana #],1,"Domingo",2,"Lunes",3,"Martes",4,"Miercoles",5,"Jueves",6,"Viernes",7,"Sábado")
+	column 'Día de la semana texto' = SWITCH([Día de semana #],1,"Domingo",2,"Lunes",3,"Martes",4,"Miércoles",5,"Jueves",6,"Viernes",7,"Sábado")
 		lineageTag: ddeca657-0cd4-4611-8272-71716988abb4
 		summarizeBy: none
 		sortByColumn: 'Día de semana #'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año = YEAR([Date])
+		formatString: 0
+		lineageTag: f72bbccf-6d30-4d89-a0c6-3f84aa0ca0b7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Año-Mes' = FORMAT([Date], "yyyy-MM")
+		lineageTag: b7b5900c-33bd-495e-a956-33fb2abb3e3f
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

@@ -1,53 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "08a9008cb86c30778c37",
   "position": {
-    "x": 587.8054870713662,
-    "y": 727.75917446931055,
-    "z": 12000,
-    "height": 518.65190035708781,
-    "width": 670.13118554074526,
-    "tabOrder": 12000
+    "x": 10,
+    "y": 184,
+    "z": 700,
+    "height": 262,
+    "width": 760,
+    "tabOrder": 700
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Date"
-                }
-              },
-              "queryRef": "Calendario.Date.Variación.Date Hierarchy.Year",
-              "nativeQueryRef": "Date Year",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Mes texto"
-                }
-              },
-              "queryRef": "Calendario.Mes texto",
-              "nativeQueryRef": "Mes texto",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
           "projections": [
             {
               "field": {
@@ -61,8 +27,28 @@
                 }
               },
               "queryRef": "Sucursales.Sucursal nombre corto",
-              "nativeQueryRef": "Sucursal ",
-              "displayName": "Sucursal "
+              "nativeQueryRef": "Sucursal",
+              "displayName": "Sucursal",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Año"
+                }
+              },
+              "queryRef": "Calendario.Año",
+              "nativeQueryRef": "Año",
+              "displayName": "Año"
             }
           ]
         },
@@ -70,65 +56,41 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Tickets"
-                        }
-                      },
-                      "Property": "Vendedor ID"
+                    "SourceRef": {
+                      "Entity": "Tickets"
                     }
                   },
-                  "Function": 2
+                  "Property": "Ventas"
                 }
               },
-              "queryRef": "CountNonNull(Tickets.Vendedor ID)",
-              "nativeQueryRef": "Recuento de Vendedor ID1"
-            }
-          ]
-        },
-        "Y2": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Tickets"
-                        }
-                      },
-                      "Property": "Total de ticket con descuento por nivel de cuenta"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(Tickets.Total de ticket con descuento por nivel de cuenta)",
+              "queryRef": "Tickets.Ventas",
               "nativeQueryRef": "Ventas",
               "displayName": "Ventas"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Tickets"
+                  }
+                },
+                "Property": "Ventas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
-      "lineStyles": [
-        {
-          "properties": {
-            "areaShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -145,7 +107,7 @@
       "valueAxis": [
         {
           "properties": {
-            "show": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -154,10 +116,8 @@
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "dropShadow": [
+      ],
+      "legend": [
         {
           "properties": {
             "show": {
@@ -167,28 +127,52 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.3
-                    }
-                  }
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas por sucursal y año'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
           }
         }
       ],
-      "title": [
+      "dropShadow": [
         {
           "properties": {
-            "text": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolución de ventas y conteo de productos por sucursal'"
+                  "Value": "true"
                 }
               }
             }

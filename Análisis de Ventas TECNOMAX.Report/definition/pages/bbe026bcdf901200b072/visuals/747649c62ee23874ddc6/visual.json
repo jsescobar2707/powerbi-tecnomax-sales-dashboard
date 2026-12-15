@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "747649c62ee23874ddc6",
   "position": {
-    "x": 23.051195571426128,
-    "y": 1259.5831865814991,
-    "z": 2000,
-    "height": 362.23307326526771,
-    "width": 1234.8854770406854,
-    "tabOrder": 2000
+    "x": 10,
+    "y": 456,
+    "z": 900,
+    "height": 255,
+    "width": 1260,
+    "tabOrder": 900
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,45 +23,13 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Año-Mes"
                 }
               },
-              "queryRef": "Calendario.Date.Variación.Date Hierarchy.Year",
-              "nativeQueryRef": "Date Year",
+              "queryRef": "Calendario.Año-Mes",
+              "nativeQueryRef": "Mes",
+              "displayName": "Mes",
               "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Mes texto"
-                }
-              },
-              "queryRef": "Calendario.Mes texto",
-              "nativeQueryRef": "Mes texto",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Clientes"
-                    }
-                  },
-                  "Property": "Nivel de cuenta"
-                }
-              },
-              "queryRef": "Clientes.Nivel de cuenta",
-              "nativeQueryRef": "Nivel de cuenta"
             }
           ]
         },
@@ -69,50 +37,55 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Tickets"
-                        }
-                      },
-                      "Property": "Total de ticket con descuento por nivel de cuenta"
+                    "SourceRef": {
+                      "Entity": "Tickets"
                     }
                   },
-                  "Function": 0
+                  "Property": "Ventas"
                 }
               },
-              "queryRef": "Sum(Tickets.Total de ticket con descuento por nivel de cuenta)",
-              "nativeQueryRef": "Ventas año seleccionado",
-              "displayName": "Ventas año seleccionado"
+              "queryRef": "Tickets.Ventas",
+              "nativeQueryRef": "Ventas",
+              "displayName": "Ventas"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Calendario"
+                  }
+                },
+                "Property": "Año-Mes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
-      "valueAxis": [
+      "categoryAxis": [
         {
           "properties": {
-            "show": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ventas'"
                 }
               }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "valueAxis": [
         {
           "properties": {
             "showAxisTitle": {
@@ -130,10 +103,24 @@
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolución de ventas por nivel de cuenta'"
+                  "Value": "'Ventas mensuales'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -147,18 +134,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.3
-                    }
-                  }
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "ded26e70a8354803c660",
   "position": {
-    "x": 538.360191541517,
-    "y": 84.557069455630042,
-    "z": 7000,
-    "height": 69,
-    "width": 180.20359064381447,
-    "tabOrder": 7000
+    "x": 1106,
+    "y": 8,
+    "z": 500,
+    "height": 62,
+    "width": 165,
+    "tabOrder": 500
   },
   "visual": {
     "visualType": "slicer",
@@ -28,10 +28,29 @@
               },
               "queryRef": "Categorías de productos.Categoría",
               "nativeQueryRef": "Categoría",
+              "displayName": "Categoría",
               "active": true
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Categorías de productos"
+                  }
+                },
+                "Property": "Categoría"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -48,9 +67,17 @@
           }
         }
       ],
-      "general": [
+      "selection": [
         {
-          "properties": {}
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -62,18 +89,6 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 0,
-                      "Percent": -0.3
-                    }
-                  }
                 }
               }
             }

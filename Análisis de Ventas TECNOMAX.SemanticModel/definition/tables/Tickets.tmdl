@@ -46,6 +46,60 @@ table Tickets
 		displayFolder: Ventas
 		lineageTag: 548e1cc5-9ebd-4626-b9c1-0736bb984cc9
 
+	measure 'Variación % anual' =
+			VAR anio = MAX(Calendario[Año])
+			RETURN CALCULATE([Variación % vs año anterior], Calendario[Año] = anio)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Ventas
+		lineageTag: 2935299a-6cc5-40af-92e5-d98a2024c080
+
+	measure 'Meses sin ventas' = COUNTROWS(FILTER(VALUES(Calendario[Año-Mes]), ISBLANK([Ventas])))
+		formatString: 0
+		displayFolder: Ventas
+		lineageTag: 544cf82b-0b61-482e-bb14-ca85a7e219d5
+
+	measure 'Última venta' = MAX(Tickets[Fecha Venta])
+		formatString: dd/mm/yyyy
+		displayFolder: Ventas
+		lineageTag: 8a2b819c-81dc-4530-b83b-06ce1e2ceb5c
+
+	measure 'Clientes con compra' = DISTINCTCOUNT(Tickets[Cliente ID])
+		formatString: 0
+		displayFolder: Clientes
+		lineageTag: 4927a561-aba9-4601-94ab-6caf0d6d0332
+
+	measure 'Ventas cliente no registrado' = CALCULATE([Ventas], Tickets[Nivel de cuenta (cliente)] = "Cliente no registrado")
+		formatString: #,0.00
+		displayFolder: Clientes
+		lineageTag: 7580e565-5821-40ff-8dd4-ee1ef2359174
+
+	measure 'Plantilla activa' =
+			VAR fin = MAX(Calendario[Date])
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(Vendedores),
+			        TREATAS(VALUES(Sucursales[SUCURSAL_ID]), Vendedores[SucursalID]),
+			        Vendedores[FechaContratacion] <= fin,
+			        Vendedores[FechaSalida] > fin
+			    )
+		formatString: 0
+		displayFolder: Vendedores
+		lineageTag: a38da3df-e358-4a93-9d3e-4f64cfec0574
+
+	measure 'Vendedores que salieron' =
+			VAR ini = MIN(Calendario[Date])
+			VAR fin = MAX(Calendario[Date])
+			RETURN
+			    CALCULATE(
+			        COUNTROWS(Vendedores),
+			        TREATAS(VALUES(Sucursales[SUCURSAL_ID]), Vendedores[SucursalID]),
+			        Vendedores[FechaSalida] >= ini,
+			        Vendedores[FechaSalida] <= fin
+			    ) + 0
+		formatString: 0
+		displayFolder: Vendedores
+		lineageTag: de607bf5-4514-4147-b21c-f732a405951e
+
 	column 'Linea de Venta ID'
 		dataType: string
 		lineageTag: a6b401fd-aa23-4abb-871e-b1a769054b98
@@ -154,6 +208,12 @@ table Tickets
 		lineageTag: 109a34ed-22bb-434d-a489-c0f7247f4a58
 		summarizeBy: none
 		sourceColumn: Sucursal ID (Corrección)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nivel de cuenta (cliente)' = COALESCE(RELATED(Clientes[Nivel de cuenta]), "Cliente no registrado")
+		lineageTag: 867673e5-53ca-420c-9366-1a7fd3906ab8
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
