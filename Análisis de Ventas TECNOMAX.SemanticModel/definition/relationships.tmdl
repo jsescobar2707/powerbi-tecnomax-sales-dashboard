@@ -1,0 +1,24 @@
+relationship bc05cf6b-9246-2d71-b392-1b0ba33232cb
+	fromColumn: Tickets.'Vendedor ID'
+	toColumn: Vendedores.VendedorID
+
+relationship 446d2e9c-dba0-068e-9458-7116efa06ec5
+	fromColumn: Tickets.'Producto ID'
+	toColumn: Productos.ProductoID
+
+relationship e51d0e2f-e590-dde9-abef-dce3f935d2a1
+	fromColumn: Tickets.'Cliente ID'
+	toColumn: Clientes.ClienteID
+
+relationship 204e9932-17b3-9787-131e-1e41b21fd075
+	fromColumn: Productos.Subcategoría
+	toColumn: 'Categorías de productos'.Subcategoría
+
+relationship bf78fdf3-f61c-0889-a9e4-b3e9c97cb5b1
+	fromColumn: Tickets.'Fecha Venta'
+	toColumn: Calendario.Date
+
+relationship 24530764-538f-64aa-21d5-06ad1e833617
+	fromColumn: Tickets.'Sucursal ID (Corrección)'
+	toColumn: Sucursales.SUCURSAL_ID
+

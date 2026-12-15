@@ -1,0 +1,5 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# El proyecto se versiona como .pbip (texto). El .pbix antiguo queda solo como respaldo local.
+*.pbix

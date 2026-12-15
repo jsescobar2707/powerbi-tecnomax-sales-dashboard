@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Análisis de Ventas TECNOMAX"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9b691288-164d-4f30-a62a-1d08740a8ed2"
+  }
+}
